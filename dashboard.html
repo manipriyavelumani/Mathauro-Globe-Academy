@@ -1,0 +1,720 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathauro Globe Academy - Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        .show {
+            display: block;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mr-3">
+                            <i class="fas fa-globe text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-gray-800">Mathauro Globe Academy</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showPage('dashboard')" class="nav-btn text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</button>
+                        <button onclick="showPage('worksheets')" class="nav-btn text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Worksheets</button>
+                        <button onclick="showPage('homework')" class="nav-btn text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Homework</button>
+                        <button onclick="showPage('classes')" class="nav-btn text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Classes</button>
+                        <button onclick="logout()" class="nav-btn bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-700 transition-colors">Logout</button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showPage('dashboard')" class="block text-gray-700 hover:text-blue-600 px-3 py-2 text-base font-medium w-full text-left">Dashboard</button>
+                <button onclick="showPage('worksheets')" class="block text-gray-700 hover:text-blue-600 px-3 py-2 text-base font-medium w-full text-left">Worksheets</button>
+                <button onclick="showPage('homework')" class="block text-gray-700 hover:text-blue-600 px-3 py-2 text-base font-medium w-full text-left">Homework</button>
+                <button onclick="showPage('classes')" class="block text-gray-700 hover:text-blue-600 px-3 py-2 text-base font-medium w-full text-left">Classes</button>
+                <button onclick="logout()" class="block bg-red-600 text-white px-3 py-2 text-base font-medium w-full text-left rounded">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Welcome back, <span id="student-name">Student</span>!</h1>
+                <p class="text-gray-600">Track your progress and access your learning materials</p>
+            </div>
+
+            <!-- Class Link -->
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl p-6 mb-8 text-center shadow-lg">
+                <h2 class="text-2xl font-bold mb-4">🎯 Your Personal Class Link</h2>
+                <p class="mb-4">Join your scheduled classes using this link</p>
+                <a href="https://your-unique-class-link.com" target="_blank"
+                   class="inline-block bg-white text-blue-600 font-bold py-3 px-6 rounded-lg hover:bg-blue-50 transition shadow-md">
+                    <i class="fas fa-video mr-2"></i> Join Live Class
+                </a>
+                <p class="mt-4 text-blue-100 text-sm">Available during your scheduled class times</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Completed Worksheets</p>
+                            <p class="text-2xl font-bold text-gray-800">12</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Assignments Done</p>
+                            <p class="text-2xl font-bold text-gray-800">8</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                            <i class="fas fa-star text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Current Streak</p>
+                            <p class="text-2xl font-bold text-gray-800">5 days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Classes -->
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">📅 Upcoming Classes</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-blue-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold">Algebra I - Quadratic Equations</p>
+                            <p class="text-gray-600">Today, 4:00 PM - 5:00 PM IST</p>
+                        </div>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                            Join Now
+                        </button>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-green-50 rounded-lg">
+                        <div>
+                            <p class="font-semibold">Geometry - Triangles & Angles</p>
+                            <p class="text-gray-600">Tomorrow, 5:00 PM - 6:00 PM IST</p>
+                        </div>
+                        <button class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors">
+                            Set Reminder
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">📈 Recent Activity</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-check text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Completed "Advanced Algebra" worksheet</p>
+                            <p class="text-sm text-gray-600">Yesterday at 6:30 PM</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-star text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Scored 95% on Geometry quiz</p>
+                            <p class="text-sm text-gray-600">2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-book-open text-purple-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Attended "Functions & Graphs" class</p>
+                            <p class="text-sm text-gray-600">3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Worksheets Page -->
+    <div id="worksheets-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Mathematics Worksheets</h1>
+                <p class="text-gray-600">Level-wise practice materials for comprehensive learning</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Elementary Level -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-6">Elementary Level (Grades 1-5)</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Addition & Subtraction</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Basic Addition</span>
+                                    <a href="https://drive.google.com/your-basic-addition.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Two-digit Addition</span>
+                                    <a href="https://drive.google.com/your-two-digit-addition.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Word Problems</span>
+                                    <a href="https://drive.google.com/your-word-problems.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Multiplication & Division</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Times Tables</span>
+                                    <a href="https://drive.google.com/your-times-tables.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Long Multiplication</span>
+                                    <a href="https://drive.google.com/your-long-multiplication.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Division with Remainders</span>
+                                    <a href="https://drive.google.com/your-division-remainders.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Fractions & Decimals</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Basic Fractions</span>
+                                    <a href="https://drive.google.com/your-basic-fractions.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Decimal Operations</span>
+                                    <a href="https://drive.google.com/your-decimal-operations.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Mixed Numbers</span>
+                                    <a href="https://drive.google.com/your-mixed-numbers.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle School Level -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-green-600 mb-6">Middle School Level (Grades 6-8)</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Pre-Algebra</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Variables & Expressions</span>
+                                    <a href="https://drive.google.com/your-variables-expressions.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Linear Equations</span>
+                                    <a href="https://drive.google.com/your-linear-equations.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Inequalities</span>
+                                    <a href="https://drive.google.com/your-inequalities.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Geometry</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Basic Shapes</span>
+                                    <a href="https://drive.google.com/your-basic-shapes.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Area & Perimeter</span>
+                                    <a href="https://drive.google.com/your-area-perimeter.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Volume & Surface Area</span>
+                                    <a href="https://drive.google.com/your-volume-surface-area.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Statistics & Probability</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Data Collection</span>
+                                    <a href="https://drive.google.com/your-data-collection.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Mean, Median, Mode</span>
+                                    <a href="https://drive.google.com/your-mean-median-mode.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Basic Probability</span>
+                                    <a href="https://drive.google.com/your-basic-probability.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High School Level -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-bold text-purple-600 mb-6">High School Level (Grades 9-12)</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Algebra</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Quadratic Equations</span>
+                                    <a href="https://drive.google.com/your-quadratic-equations.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Polynomial Functions</span>
+                                    <a href="https://drive.google.com/your-polynomial-functions.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Exponential Functions</span>
+                                    <a href="https://drive.google.com/your-exponential-functions.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Trigonometry</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Basic Ratios</span>
+                                    <a href="https://drive.google.com/your-trig-ratios.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Unit Circle</span>
+                                    <a href="https://drive.google.com/your-unit-circle.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Trig Identities</span>
+                                    <a href="https://drive.google.com/your-trig-identities.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                            <h3 class="font-semibold text-gray-800 mb-3">Calculus</h3>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center p-2 bg-green-50 rounded">
+                                    <span class="text-sm">📗 Limits</span>
+                                    <a href="https://drive.google.com/your-limits.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                    <span class="text-sm">📙 Derivatives</span>
+                                    <a href="https://drive.google.com/your-derivatives.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-red-50 rounded">
+                                    <span class="text-sm">📕 Integrals</span>
+                                    <a href="https://drive.google.com/your-integrals.pdf" target="_blank"
+                                       class="text-blue-600 hover:text-blue-500 text-sm">Open PDF</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Homework Page -->
+    <div id="homework-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Your Homework Assignments</h1>
+                <p class="text-gray-600">Track and complete your daily assignments</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Pending Assignments -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">📝 Pending Assignments</h2>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-yellow-500 bg-yellow-50 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Algebra: Quadratic Equations Practice</h3>
+                                    <p class="text-sm text-gray-600">Due: Tomorrow, 5:00 PM</p>
+                                </div>
+                                <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded-full">Pending</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/your-algebra-homework.pdf" target="_blank" class="text-blue-600 hover:text-blue-500 text-sm mr-4">
+                                    <i class="fas fa-download mr-1"></i> Download
+                                </a>
+                                <button class="text-green-600 hover:text-green-500 text-sm">
+                                    <i class="fas fa-check-circle mr-1"></i> Mark Complete
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 bg-blue-50 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Geometry: Triangle Proofs</h3>
+                                    <p class="text-sm text-gray-600">Due: In 3 days</p>
+                                </div>
+                                <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">In Progress</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/your-geometry-homework.pdf" target="_blank" class="text-blue-600 hover:text-blue-500 text-sm mr-4">
+                                    <i class="fas fa-download mr-1"></i> Download
+                                </a>
+                                <button class="text-green-600 hover:text-green-500 text-sm">
+                                    <i class="fas fa-check-circle mr-1"></i> Mark Complete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Assignments -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">✅ Completed Assignments</h2>
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-green-500 bg-green-50 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Calculus: Derivatives Practice</h3>
+                                    <p class="text-sm text-gray-600">Submitted: Yesterday</p>
+                                </div>
+                                <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">Graded: 95%</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/your-calculus-feedback.pdf" target="_blank" class="text-blue-600 hover:text-blue-500 text-sm">
+                                    <i class="fas fa-eye mr-1"></i> View Feedback
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="border-l-4 border-green-500 bg-green-50 p-4 rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="font-semibold">Statistics: Probability Problems</h3>
+                                    <p class="text-sm text-gray-600">Submitted: 3 days ago</p>
+                                </div>
+                                <span class="bg-green-500 text-white text-xs px-2 py-1 rounded-full">Graded: 88%</span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="https://drive.google.com/your-statistics-feedback.pdf" target="_blank" class="text-blue-600 hover:text-blue-500 text-sm">
+                                    <i class="fas fa-eye mr-1"></i> View Feedback
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Homework -->
+            <div class="bg-white p-6 rounded-xl shadow-lg mt-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">📤 Submit Homework</h2>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Assignment</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option>Algebra: Quadratic Equations Practice</option>
+                            <option>Geometry: Triangle Proofs</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload File</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <i class="fas fa-cloud-upload-alt text-gray-400 text-3xl mb-2"></i>
+                                    <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                    <p class="text-xs text-gray-500">PDF, DOC, DOCX (MAX. 10MB)</p>
+                                </div>
+                                <input type="file" class="hidden" />
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors font-medium">
+                        Submit Assignment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Classes Page -->
+    <div id="classes-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Your Classes & Schedule</h1>
+                <p class="text-gray-600">View your class timetable and join sessions</p>
+            </div>
+
+            <!-- Weekly Schedule -->
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">📅 Weekly Class Schedule</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="px-4 py-2 text-left">Time/Day</th>
+                                <th class="px-4 py-2 text-left">Monday</th>
+                                <th class="px-4 py-2 text-left">Tuesday</th>
+                                <th class="px-4 py-2 text-left">Wednesday</th>
+                                <th class="px-4 py-2 text-left">Thursday</th>
+                                <th class="px-4 py-2 text-left">Friday</th>
+                                <th class="px-4 py-2 text-left">Saturday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-2 font-medium">4:00 - 5:00 PM</td>
+                                <td class="px-4 py-2 bg-blue-50">Algebra I</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-blue-50">Algebra I</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-blue-50">Algebra I</td>
+                                <td class="px-4 py-2"></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-medium">5:00 - 6:00 PM</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-green-50">Geometry</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-green-50">Geometry</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-green-50">Geometry</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-medium">6:00 - 7:00 PM</td>
+                                <td class="px-4 py-2 bg-purple-50">Calculus</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-purple-50">Calculus</td>
+                                <td class="px-4 py-2"></td>
+                                <td class="px-4 py-2 bg-purple-50">Calculus</td>
+                                <td class="px-4 py-2"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Class Resources -->
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-6">📚 Class Resources</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                        <h3 class="font-semibold text-gray-800 mb-3">Algebra I</h3>
+                        <div class="space-y-2">
+                            <a href="https://drive.google.com/your-algebra-syllabus.pdf" target="_blank" class="flex items-center p-2 bg-blue-50 rounded text-blue-600 hover:bg-blue-100">
+                                <i class="fas fa-file-pdf mr-2"></i> Course Syllabus
+                            </a>
+                            <a href="https://drive.google.com/your-algebra-notes.pdf" target="_blank" class="flex items-center p-2 bg-blue-50 rounded text-blue-600 hover:bg-blue-100">
+                                <i class="fas fa-sticky-note mr-2"></i> Class Notes
+                            </a>
+                            <a href="https://drive.google.com/your-algebra-textbook.pdf" target="_blank" class="flex items-center p-2 bg-blue-50 rounded text-blue-600 hover:bg-blue-100">
+                                <i class="fas fa-book mr-2"></i> Textbook Reference
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                        <h3 class="font-semibold text-gray-800 mb-3">Geometry</h3>
+                        <div class="space-y-2">
+                            <a href="https://drive.google.com/your-geometry-syllabus.pdf" target="_blank" class="flex items-center p-2 bg-green-50 rounded text-green-600 hover:bg-green-100">
+                                <i class="fas fa-file-pdf mr-2"></i> Course Syllabus
+                            </a>
+                            <a href="https://drive.google.com/your-geometry-notes.pdf" target="_blank" class="flex items-center p-2 bg-green-50 rounded text-green-600 hover:bg-green-100">
+                                <i class="fas fa-sticky-note mr-2"></i> Class Notes
+                            </a>
+                            <a href="https://drive.google.com/your-geometry-textbook.pdf" target="_blank" class="flex items-center p-2 bg-green-50 rounded text-green-600 hover:bg-green-100">
+                                <i class="fas fa-book mr-2"></i> Textbook Reference
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                        <h3 class="font-semibold text-gray-800 mb-3">Calculus</h3>
+                        <div class="space-y-2">
+                            <a href="https://drive.google.com/your-calculus-syllabus.pdf" target="_blank" class="flex items-center p-2 bg-purple-50 rounded text-purple-600 hover:bg-purple-100">
+                                <i class="fas fa-file-pdf mr-2"></i> Course Syllabus
+                            </a>
+                            <a href="https://drive.google.com/your-calculus-notes.pdf" target="_blank" class="flex items-center p-2 bg-purple-50 rounded text-purple-600 hover:bg-purple-100">
+                                <i class="fas fa-sticky-note mr-2"></i> Class Notes
+                            </a>
+                            <a href="https://drive.google.com/your-calculus-textbook.pdf" target="_blank" class="flex items-center p-2 bg-purple-50 rounded text-purple-600 hover:bg-purple-100">
+                                <i class="fas fa-book mr-2"></i> Textbook Reference
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 card-hover">
+                        <h3 class="font-semibold text-gray-800 mb-3">Recorded Sessions</h3>
+                        <div class="space-y-2">
+                            <a href="https://drive.google.com/your-algebra-recordings.pdf" target="_blank" class="flex items-center p-2 bg-yellow-50 rounded text-yellow-600 hover:bg-yellow-100">
+                                <i class="fas fa-video mr-2"></i> Algebra Recordings
+                            </a>
+                            <a href="https://drive.google.com/your-geometry-recordings.pdf" target="_blank" class="flex items-center p-2 bg-yellow-50 rounded text-yellow-600 hover:bg-yellow-100">
+                                <i class="fas fa-video mr-2"></i> Geometry Recordings
+                            </a>
+                            <a href="https://drive.google.com/your-calculus-recordings.pdf" target="_blank" class="flex items-center p-2 bg-yellow-50 rounded text-yellow-600 hover:bg-yellow-100">
+                                <i class="fas fa-video mr-2"></i> Calculus Recordings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+
+            // Show selected page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+            }
+
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+     s   }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear any stored authentication data
+                localStorage.removeItem('studentToken');
+                localStorage.removeItem('student');
+
+                // Redirect to login page (in a real app)
+                alert('Logged out successfully');
+                // In a real app: window.location.href = 'login.html';
+            }
+        }
+
+        // Load student data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in (in a real app)
+            const studentData = localStorage.getItem('student');
+            if (studentData) {
+                const student = JSON.parse(studentData);
+                document.getElementById('student-name').textContent = student.name;
+            }
+
+            // Show dashboard by default
+            showPage('dashboard');
+        });
+    </script>
+</body>
+</html>

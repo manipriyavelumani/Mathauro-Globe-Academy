@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - Mathauro Globe Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+
+    <div class="max-w-md w-full bg-white p-8 rounded-xl shadow-lg">
+        <h2 class="text-2xl font-bold text-center text-gray-900">Student Login</h2>
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="mt-4">
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <input id="username" type="text" required
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="mt-4">
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input id="password" type="password" required
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500">
+            </div>
+            <button type="submit"
+                    class="w-full mt-6 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors font-medium">
+                Login
+            </button>
+        </form>
+        <p id="login-error" class="text-red-600 text-sm mt-3 hidden">❌ Invalid username or password</p>
+    </div>
+
+    <script>
+    // Allowed logins (you give these to students)
+    const users = [
+      { username: "student1", password: "math123" },
+      { username: "student2", password: "algebra2025" }
+    ];
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("login-error");
+
+      // Check credentials
+      const user = users.find(u => u.username === username && u.password === password);
+      if (user) {
+        localStorage.setItem("loggedInUser", username); // Save login
+        window.location.href = "dashboard.html"; // Redirect
+      } else {
+        errorMsg.classList.remove("hidden");
+      }
+    }
+    </script>
+</body>
+</html>
